@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173b4b">
+    <title>REENCONTRO | Busca de Pessoas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">REENCONTRO</div>
+    <span>Tecnologia que aproxima famílias</span>
+</header>
+
+<main>
+
+    <section class="intro">
+        <small>PLATAFORMA DE BUSCA POR SIMILARIDADE FACIAL</small>
+
+        <h1>Uma vida inteira pode mudar um rosto. A busca continua.</h1>
+
+        <p>
+            Cadastre fotografias de referência e pesquise possíveis
+            correspondências em diferentes fases da vida.
+        </p>
+    </section>
+
+    <nav>
+        <button class="tab active" data-view="search" type="button">
+            Pesquisar
+        </button>
+
+        <button class="tab" data-view="register" type="button">
+            Cadastrar
+        </button>
+
+        <button class="tab" data-view="people" type="button">
+            Cadastros
+        </button>
+    </nav>
+
+    <!-- PESQUISA -->
+    <section id="search" class="panel">
+
+        <h2>Pesquisa facial</h2>
+
+        <p>
+            Escolha fotografias do dispositivo ou utilize a câmera.
+            Você pode enviar até 10 imagens na mesma pesquisa.
+        </p>
+
+        <div class="camera-area">
+
+            <h3>Capturar fotografia pela câmera</h3>
+
+            <video
+                id="cameraVideo"
+                autoplay
+                playsinline
+                muted
+                hidden>
+            </video>
+
+            <canvas id="cameraCanvas" hidden></canvas>
+
+            <div class="camera-actions">
+
+                <button
+                    type="button"
+                    id="startCamera"
+                    class="secondary">
+                    Abrir câmera
+                </button>
+
+                <button
+                    type="button"
+                    id="capturePhoto"
+                    class="primary"
+                    disabled>
+                    Capturar fotografia
+                </button>
+
+                <button
+                    type="button"
+                    id="stopCamera"
+                    class="secondary"
+                    disabled>
+                    Desligar câmera
+                </button>
+
+            </div>
+
+            <p id="cameraStatus" aria-live="polite">
+                A câmera ainda não foi iniciada.
+            </p>
+
+        </div>
+
+        <form id="searchForm">
+
+            <label class="file">
+                Selecionar fotografias do dispositivo
+
+                <input
+                    id="searchPhoto"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple>
+            </label>
+
+            <div
+                id="searchPreview"
+                class="image-preview">
+            </div>
+
+            <p id="searchCount">
+                Nenhuma fotografia selecionada.
+            </p>
+
+            <button class="primary" type="submit">
+                Iniciar comparação
+            </button>
+
+        </form>
+
+        <div id="searchOutput" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- CADASTRO -->
+    <section id="register" class="panel hidden">
+
+        <h2>Cadastrar pessoa</h2>
+
+        <p>
+            Registre informações e fotografias de referência.
+            É possível adicionar imagens de diferentes idades.
+        </p>
+
+        <form id="registerForm">
+
+            <label>
+                Nome
+
+                <input
+                    name="name"
+                    type="text"
+                    maxlength="160"
+                    required>
+            </label>
+
+            <div class="fields">
+
+                <label>
+                    Ano de nascimento (opcional)
+
+                    <input
+                        name="birth_year"
+                        type="number"
+                        min="1800"
+                        max="2100">
+                </label>
+
+                <label>
+                    Observações
+
+                    <input
+                        name="notes"
+                        type="text">
+                </label>
+
+            </div>
+
+            <label class="file">
+                Fotografias de referência (até 10)
+
+                <input
+                    id="regPhotos"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    required>
+            </label>
+
+            <div
+                id="registerPreview"
+                class="image-preview">
+            </div>
+
+            <div id="ageFields"></div>
+
+            <button class="primary" type="submit">
+                Salvar cadastro
+            </button>
+
+        </form>
+
+        <div id="registerOutput" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- CADASTROS -->
+    <section id="people" class="panel hidden">
+
+        <div class="row">
+
+            <h2>Pessoas cadastradas</h2>
+
+            <button
+                id="reload"
+                class="secondary"
+                type="button">
+                Atualizar
+            </button>
+
+        </div>
+
+        <div id="peopleOutput"></div>
+
+    </section>
+
+
+    <footer>
+        Protótipo acadêmico. Os resultados são pistas de similaridade
+        e exigem avaliação humana. Fotografias e biometria são dados
+        pessoais sensíveis: utilize apenas imagens autorizadas.
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
